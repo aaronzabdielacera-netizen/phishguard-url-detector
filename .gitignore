@@ -1,0 +1,22 @@
+# Python environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large or unused datasets (download PhiUSIIL from UCI; see README)
+PhiUSIIL_Phishing_URL_Dataset.csv
+phishing_site_urls.csv/
+phishing_site_urls.csv
+
+# Old/unused files and local outputs
+api.php
+phishing_engine.js
+Claude outputs/
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
