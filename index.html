@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Detection and Classification of Phishing URLs Using Machine Learning Techniques</title>
+  <meta name="description"
+    content="Standalone system for detecting and classifying phishing URLs powered by a lightweight Decision Tree Classifier trained on a clean, 1:1 balanced dataset.">
+  <meta name="keywords"
+    content="phishing detection, machine learning, cybersecurity, url classification, decision tree, scikit-learn, artificial intelligence">
+  <meta name="author" content="PhishGuard Machine Learning Research Team">
+  <meta name="theme-color" content="#0b0f19">
+
+  <!-- Google Fonts: Outfit, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- App Header / Navigation -->
+  <header class="app-header" id="mainHeader">
+    <div class="container nav-wrap">
+      <a href="#heroSection" class="brand-group" id="navBrandLink">
+        <div class="brand-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PhishGuard ML</h1>
+          <span>Standalone Cybersecurity Intelligence System </span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="model-status-pill" id="engineStatusPill" title="Active Machine Learning Inference Engine">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">ML Engine: Active</span>
+        </div>
+        <button class="btn-icon" id="btnBatchModal" title="Batch URL Scanner" aria-label="Open Batch URL Scanner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <path d="M12 11h4" />
+            <path d="M12 16h4" />
+            <path d="M8 11h.01" />
+            <path d="M8 16h.01" />
+          </svg>
+        </button>
+        <button class="btn-icon" id="btnThemeToggle" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrap -->
+  <main class="container" id="mainContent">
+
+    <!-- Hero / Project Title Section -->
+    <section class="hero-section" id="heroSection">
+      <div class="research-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m4.93 4.93 4.24 4.24" />
+          <path d="m14.83 9.17 4.24-4.24" />
+          <path d="m14.83 14.83 4.24 4.24" />
+          <path d="m9.17 14.83-4.24 4.24" />
+        </svg>
+        Machine Learning Cybersecurity Research
+      </div>
+      <h1 class="hero-title" id="pageMainHeading">
+        Detection and Classification of Phishing URLs Using Machine Learning Techniques
+      </h1>
+      <p class="hero-desc" id="pageMainDesc">
+        Enter a URL below to analyze its characteristics and determine whether it is potentially legitimate or phishing.
+      </p>
+
+      <div class="security-banner" id="securityGuaranteeBanner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span><strong>Zero-Risk Inspection:</strong> This system uses passive lexical analysis. Submitted URLs are never
+          contacted, visited, or executed.</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs / View Switcher -->
+    <nav class="view-tabs-nav" aria-label="Interface Navigation">
+      <button type="button" class="view-tab-btn active" data-tab="tab-scanner">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        URL Scanner
+      </button>
+      <button type="button" class="view-tab-btn" data-tab="tab-dashboard">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        Activity Dashboard
+      </button>
+      <button type="button" class="view-tab-btn" data-tab="tab-security">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        Security & Threat Engine
+      </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- CONTAINER 1: URL SCANNER INTERFACE         -->
+    <!-- ========================================== -->
+    <div class="tab-view-panel active" id="tab-scanner">
+
+    <!-- URL Detection Form Area -->
+    <section class="detector-card" id="detectorCard">
+      <form id="urlDetectionForm" autocomplete="off" onsubmit="return false;">
+        <div class="input-container">
+          <div class="url-input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </span>
+            <input type="text" id="urlInputField" class="url-input"
+              placeholder="Enter or paste URL (e.g. https://example.com/login)"
+              aria-label="Enter or paste URL to analyze" required />
+            <div class="input-actions-inner">
+              <button type="button" class="btn-input-tool" id="btnClearUrl" title="Clear input"
+                aria-label="Clear URL Input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+              <button type="button" class="btn-input-tool" id="btnPasteUrl" title="Paste from clipboard"
+                aria-label="Paste URL">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="btnDetectUrl" class="btn-detect" aria-label="Detect URL">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            Detect URL
+          </button>
+        </div>
+      </form>
+
+      <!-- Quick Sample URL Chips for Easy Testing -->
+      <div class="sample-presets">
+        <div class="sample-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          Quick Research Test Samples:
+        </div>
+        <div class="chips-wrapper" id="sampleChipsWrap">
+          <button type="button" class="chip-btn" data-url="https://www.google.com/search?q=machine+learning">
+            <span class="chip-dot legit"></span> Google Search (Legitimate)
+          </button>
+          <button type="button" class="chip-btn" data-url="https://github.com/scikit-learn/scikit-learn">
+            <span class="chip-dot legit"></span> GitHub Repo (Legitimate)
+          </button>
+          <button type="button" class="chip-btn"
+            data-url="http://paypal-verification-account-update.xyz/login.php?user=alert">
+            <span class="chip-dot phish"></span> PayPal Spoof (.xyz / Phishing)
+          </button>
+          <button type="button" class="chip-btn" data-url="http://192.168.1.105/banking/secure-login.html">
+            <span class="chip-dot phish"></span> IP Host Phish (No Domain)
+          </button>
+          <button type="button" class="chip-btn" data-url="https://bit.ly/3xFakeUpdateBank">
+            <span class="chip-dot phish"></span> Bit.ly Shortener (Masked)
+          </button>
+          <button type="button" class="chip-btn" data-url="http://apple-support-verify-icloud.top:8080/account">
+            <span class="chip-dot warn"></span> Non-Standard Port (:8080)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detection Result Visual Card -->
+    <section class="result-section" id="detectionResultSection" aria-live="polite">
+      <div class="result-card" id="resultCard">
+
+        <!-- Result Header -->
+        <div class="result-header">
+          <div class="verdict-group">
+            <div class="verdict-icon-box" id="verdictIconBox">
+              <!-- Dynamically populated icon -->
+              <span id="verdictEmoji">🟢</span>
+            </div>
+            <div class="verdict-info">
+              <h2 id="verdictTitle">Legitimate URL</h2>
+              <div class="verdict-badges">
+                <span class="badge-pill" id="riskLevelBadge">Low Risk</span>
+                <span class="badge-pill" id="modelTypeBadge">Decision Tree ML</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Confidence Dial -->
+          <div class="confidence-gauge-box">
+            <div class="gauge-circle">
+              <svg class="gauge-svg" viewBox="0 0 60 60">
+                <circle class="gauge-bg" cx="30" cy="30" r="25" />
+                <circle class="gauge-bar" id="gaugeProgressBar" cx="30" cy="30" r="25" />
+              </svg>
+              <div class="gauge-text" id="gaugePctText">97%</div>
+            </div>
+            <div class="confidence-details">
+              <span class="confidence-label">Model Confidence</span>
+              <span class="confidence-sub" id="confidenceSubText">High Certainty</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submitted URL & Guidance Display -->
+        <div class="submitted-url-strip">
+          <div class="url-strip-label">
+            <span>Submitted Target URL</span>
+            <span id="urlProtocolTag">HTTPS</span>
+          </div>
+          <div class="url-raw-code" id="displaySubmittedUrl">https://example.com</div>
+          <div class="action-guidance" id="actionGuidanceText">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span id="guidanceMessage">Characteristics match standard legitimate web destinations.</span>
+          </div>
+        </div>
+
+        <!-- Explanations & Risk Factors Grid -->
+        <div class="explanations-grid">
+          <!-- Detected Risk Signals -->
+          <div class="factor-card" id="riskFactorsCard">
+            <div class="factor-card-title danger">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              Detected Risk Factors (<span id="riskCountSpan">0</span>)
+            </div>
+            <ul class="factor-list" id="riskFactorsList">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+
+          <!-- Safe Characteristics -->
+          <div class="factor-card" id="safeFactorsCard">
+            <div class="factor-card-title safe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              Legitimate & Safe Markers (<span id="safeCountSpan">0</span>)
+            </div>
+            <ul class="factor-list" id="safeFactorsList">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Deep Lexical Metrics Breakdown -->
+        <div class="metrics-section">
+          <div class="metrics-section-title">
+            <span>Link Security Characteristics</span>
+            <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Real-Time Analysis</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-stat-box">
+              <div class="metric-stat-val" id="metricLength">0</div>
+              <div class="metric-stat-label">URL Length</div>
+            </div>
+            <div class="metric-stat-box">
+              <div class="metric-stat-val" id="metricDots">0</div>
+              <div class="metric-stat-label">Dots Count</div>
+            </div>
+            <div class="metric-stat-box">
+              <div class="metric-stat-val" id="metricSubdomains">0</div>
+              <div class="metric-stat-label">Subdomains</div>
+            </div>
+            <div class="metric-stat-box">
+              <div class="metric-stat-val" id="metricSpecial">0</div>
+              <div class="metric-stat-label">Special Symbols</div>
+            </div>
+            <div class="metric-stat-box">
+              <div class="metric-stat-val" id="metricDigitRatio">0%</div>
+              <div class="metric-stat-label">Number Ratio</div>
+            </div>
+            <div class="metric-stat-box">
+              <div class="metric-stat-val" id="metricEntropy">0.0</div>
+              <div class="metric-stat-label">Randomness Score</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UCI 30-Features Inspector Accordion -->
+        <button type="button" class="uci-inspector-toggle" id="btnToggleUciInspector" aria-expanded="false">
+          <span>Show Model Input Features (17)</span>
+          <span id="uciToggleIcon">▼</span>
+        </button>
+        <div class="uci-table-container" id="uciTableContainer">
+          <table class="uci-table" id="uciVectorTable">
+            <thead>
+              <tr>
+                <th>Security Check</th>
+                <th>Status</th>
+                <th>Explanation</th>
+              </tr>
+            </thead>
+            <tbody id="uciTableBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+    </div> <!-- END CONTAINER 1: tab-scanner -->
+
+    <!-- ========================================== -->
+    <!-- CONTAINER 2: DASHBOARD & ACTIVITY HISTORY  -->
+    <!-- ========================================== -->
+    <div class="tab-view-panel" id="tab-dashboard">
+
+    <!-- Responsive Dashboard Section -->
+    <section class="dashboard-section" id="dashboardSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              style="color:var(--primary);">
+              <rect x="3" y="3" width="7" height="9" />
+              <rect x="14" y="3" width="7" height="5" />
+              <rect x="14" y="12" width="7" height="9" />
+              <rect x="3" y="16" width="7" height="5" />
+            </svg>
+            System Dashboard
+          </h2>
+          <span class="section-subtitle">Real-time detection statistics and performance metrics</span>
+        </div>
+      </div>
+
+      <!-- Stats Counters Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">Total Analyzed</span>
+            <div class="stat-icon icon-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-number" id="dashTotalAnalyzed">0</div>
+          <div class="stat-sub">Cumulative URL submissions</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">Legitimate URLs</span>
+            <div class="stat-icon icon-green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-number" id="dashLegitCount" style="color:var(--legit-green);">0</div>
+          <div class="stat-sub">Verified benign destinations</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">Phishing URLs</span>
+            <div class="stat-icon icon-red">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-number" id="dashPhishCount" style="color:var(--phish-red);">0</div>
+          <div class="stat-sub">Flagged malicious threats</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">Phishing Ratio</span>
+            <div class="stat-icon icon-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-number" id="dashDetectionRate">0%</div>
+          <div class="stat-sub">Of evaluated sample set</div>
+        </div>
+      </div>
+
+      <!-- Detection Ratio Progress Bar -->
+      <div class="rate-progress-wrapper">
+        <div class="rate-header">
+          <span>Traffic Classification Balance</span>
+          <span id="rateLabelSpan">0% Legitimate | 0% Phishing</span>
+        </div>
+        <div class="rate-bar-track">
+          <div class="rate-segment-legit" id="rateBarLegit" style="width: 50%;"></div>
+          <div class="rate-segment-phish" id="rateBarPhish" style="width: 50%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detection History Section is part of Dashboard -->
+    <section class="history-section" id="historySection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              style="color:var(--text-muted);">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Recent Detection History
+          </h2>
+          <span class="section-subtitle">Audit log of analyzed URLs on this device</span>
+        </div>
+      </div>
+
+      <!-- Controls: Filter & Actions -->
+      <div class="history-controls">
+        <div class="filter-btn-group" id="historyFilterGroup">
+          <button type="button" class="filter-btn active" data-filter="all">All URLs</button>
+          <button type="button" class="filter-btn" data-filter="phish">Phishing Only</button>
+          <button type="button" class="filter-btn" data-filter="legit">Legitimate Only</button>
+        </div>
+
+        <div class="history-action-btns">
+          <button type="button" class="btn-secondary" id="btnExportCsv" title="Export as CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Export CSV
+          </button>
+          <button type="button" class="btn-secondary" id="btnClearHistory" title="Clear history">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Cards View -->
+      <div class="history-cards-mobile" id="historyCardsMobile">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Desktop Table View -->
+      <div class="history-table-desktop">
+        <table class="history-table" id="historyDesktopTable">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Submitted URL</th>
+              <th>Classification</th>
+              <th>Confidence</th>
+              <th>Risk Level</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-history-state" id="emptyHistoryState" style="display: none;">
+        <div class="empty-history-icon">📋</div>
+        <h3>No Detection History Yet</h3>
+        <p>Submit a URL above or click one of the quick test samples to begin analyzing.</p>
+      </div>
+    </section>
+    </div> <!-- END CONTAINER 2: tab-dashboard -->
+
+    <!-- ============================================== -->
+    <!-- CONTAINER 3: SECURITY & THREAT ENGINE OVERVIEW -->
+    <!-- ============================================== -->
+    <div class="tab-view-panel" id="tab-security">
+
+    <!-- Website Threat Database Verification Section -->
+    <section class="quality-audit-card" id="datasetQualitySection">
+      <div class="section-head">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <h2 class="section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="color:var(--legit-green);">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Website Threat Database Verification
+            </h2>
+            <span class="quality-badge-verified">Class Balanced 1:1</span>
+          </div>
+          <span class="section-subtitle">
+            How the PhiUSIIL dataset was cleaned and balanced before training.
+          </span>
+        </div>
+        <button type="button" class="btn-secondary" id="btnViewQualityReportModal" style="align-self:flex-start;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          Full Security Report
+        </button>
+      </div>
+
+      <!-- Audit Metrics 3-Box Grid -->
+      <div class="audit-metrics-grid">
+        <div class="audit-metric-box">
+          <div class="audit-metric-label">Source PhiUSIIL URLs</div>
+          <div class="audit-metric-val">235,795</div>
+          <div class="audit-metric-sub">134,850 Legit / 100,945 Phishing</div>
+        </div>
+        <div class="audit-metric-box">
+          <div class="audit-metric-label">Duplicate URLs Removed</div>
+          <div class="audit-metric-val" style="color:var(--warn-amber);">-425</div>
+          <div class="audit-metric-sub">Deduplicated before sampling</div>
+        </div>
+        <div class="audit-metric-box">
+          <div class="audit-metric-label">Active Reference Database</div>
+          <div class="audit-metric-val" style="color:var(--legit-green);">20,000</div>
+          <div class="audit-metric-sub">Balanced: 10,000 Safe / 10,000 Threats</div>
+        </div>
+      </div>
+
+      <!-- Class Distribution Comparison Before vs After -->
+      <div class="balance-comparison-wrapper">
+        <div class="balance-row">
+          <div class="balance-row-head">
+            <span style="font-weight:600; color:var(--text-muted);">1. Initial PhiUSIIL Source Pool:</span>
+            <span style="font-family:var(--font-mono); font-size:0.8rem;">
+              Safe Websites: 134,850 (57.2%) | Phishing Threats: 100,945 (42.8%)
+            </span>
+          </div>
+          <div class="balance-bar-track">
+            <div style="width: 57.2%; background: var(--legit-green);" title="Safe Websites: 57.2%"></div>
+            <div style="width: 42.8%; background: var(--phish-red);" title="Phishing Threats: 42.8%"></div>
+          </div>
+        </div>
+
+        <div class="balance-row">
+          <div class="balance-row-head">
+            <span style="font-weight:700; color:var(--text-primary);">2. Cleaned Balanced Training Pool:</span>
+            <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--legit-green); font-weight:700;">
+              Safe Websites: 10,000 (50.0%) | Phishing Threats: 10,000 (50.0%) [16,000 Train / 4,000 Test]
+            </span>
+          </div>
+          <div class="balance-bar-track">
+            <div style="width: 50%; background: var(--legit-green);" title="Safe Websites: 50.0%"></div>
+            <div style="width: 50%; background: var(--phish-red);" title="Phishing Threats: 50.0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protection Intelligence Engine -->
+    <section class="model-benchmark-card" id="mlBenchmarkSection">
+      <div class="section-head">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <h2 class="section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="color:var(--cyan);">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              AI Security Engine Overview
+            </h2>
+            <span class="best-badge" style="position:static;">Active Protection</span>
+          </div>
+          <span class="section-subtitle">
+            URL scanner trained on 20,000 PhiUSIIL URLs (17 features; 16,000 train / 4,000 test).
+          </span>
+        </div>
+      </div>
+
+      <div class="model-cards-grid" id="modelComparisonGrid">
+        <!-- Security Specifications -->
+        <div class="model-algo-card best-model">
+          <div class="best-badge">Champion Model</div>
+          <div class="model-name">Detection Performance</div>
+          <div class="model-metric-row"><span>Model:</span><strong>Decision Tree</strong></div>
+          <div class="model-metric-row"><span>Test Accuracy:</span><strong
+              style="color:var(--legit-green);">84.6%</strong></div>
+          <div class="model-metric-row"><span>5-Fold CV Accuracy (train):</span><strong>84.36 &plusmn; 0.63%</strong></div>
+          <div class="model-metric-row"><span>Precision (phishing):</span><strong>94.0%</strong></div>
+          <div class="model-metric-row"><span>Phishing Recall:</span><strong>73.9%</strong></div>
+          <div class="model-metric-row"><span>Input Features:</span><strong>17 (URL text only)</strong></div>
+        </div>
+
+        <!-- Confusion Matrix Breakdown -->
+        <div class="model-algo-card">
+          <div class="model-name">Test Set Results (4,000 URLs)</div>
+          <div class="model-metric-row"><span>Phishing Caught (TP):</span><strong
+              style="color:var(--legit-green);">1,478</strong></div>
+          <div class="model-metric-row"><span>Legitimate Confirmed (TN):</span><strong
+              style="color:var(--legit-green);">1,906</strong></div>
+          <div class="model-metric-row"><span>Missed Phishing (FN):</span><strong style="color:var(--warn-amber);">522
+              (26.1%)</strong></div>
+          <div class="model-metric-row"><span>False Alarms (FP):</span><strong>94 (4.7%)</strong></div>
+          <div class="model-metric-row"><span>Error Rate:</span><strong>15.4%</strong></div>
+          <div class="model-metric-row"><span>Role:</span><strong>First-line filter</strong></div>
+        </div>
+
+        <!-- Top Predictive Learned Features -->
+        <div class="model-algo-card">
+          <div class="model-name">Top Features (Decision Tree Importance)</div>
+          <div class="model-metric-row"><span>1. Other Special Characters:</span><strong>67.8%</strong></div>
+          <div class="model-metric-row"><span>2. Digit Ratio:</span><strong>8.3%</strong></div>
+          <div class="model-metric-row"><span>3. TLD Length:</span><strong>7.2%</strong></div>
+          <div class="model-metric-row"><span>4. Number of Subdomains:</span><strong>4.9%</strong></div>
+          <div class="model-metric-row"><span>5. Domain Length:</span><strong>3.6%</strong></div>
+          <div class="model-metric-row"><span>Features per URL:</span><strong>17</strong></div>
+        </div>
+      </div>
+    </section>
+    </div> <!-- END CONTAINER 3: tab-security -->
+
+  </main>
+
+  <!-- Batch URL Scanner Modal -->
+  <div class="modal-overlay" id="batchModal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 class="modal-title" id="batchModalTitle">Batch URL Scanner</h3>
+        <button type="button" class="btn-close-modal" id="btnCloseBatchModal" aria-label="Close Modal">&times;</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:12px;">
+        Paste multiple URLs (one URL per line) to evaluate and classify them simultaneously using the Machine Learning
+        engine.
+      </p>
+      <textarea id="batchInputText" class="batch-textarea"
+        placeholder="https://www.google.com&#10;http://paypal-verification.xyz/login&#10;http://192.168.1.1/banking"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-secondary" id="btnCancelBatch">Cancel</button>
+        <button type="button" class="btn-detect" id="btnRunBatchScan"
+          style="height:44px; padding:0 20px; font-size:0.95rem;">
+          Run Batch Analysis
+        </button>
+      </div>
+      <div id="batchResultsContainer" style="margin-top:20px; display:none;">
+        <h4 style="font-size:0.9rem; margin-bottom:10px;">Batch Results</h4>
+        <div id="batchResultsList"
+          style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dataset Quality & Cleaning Audit Modal -->
+  <div class="modal-overlay" id="qualityModal" role="dialog" aria-modal="true" aria-labelledby="qualityModalTitle">
+    <div class="modal-window" style="max-width:760px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="qualityModalTitle">
+          🔬 Dataset Quality &amp; Preprocessing Audit Report
+        </h3>
+        <button type="button" class="btn-close-modal" id="btnCloseQualityModal"
+          aria-label="Close Quality Modal">&times;</button>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:16px;">
+        Quality &amp; Validation Audit Log for <strong>“Detection and Classification of Phishing URLs Using Machine
+          Learning Techniques”</strong>.
+      </div>
+
+      <!-- Quick Summary Table -->
+      <table class="uci-table" style="margin-bottom:18px;">
+        <thead>
+          <tr>
+            <th>Quality Check Dimension</th>
+            <th>Raw Finding</th>
+            <th>Resolution &amp; Corrective Action</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Source Dataset</strong></td>
+            <td>235,795 URLs (134,850 legit, 100,945 phishing)</td>
+            <td>Removed 425 duplicate URLs and sampled to 10,000 per class</td>
+            <td><span class="val-badge val-legit">1:1 Balanced</span></td>
+          </tr>
+          <tr>
+            <td><strong>Missing Values</strong></td>
+            <td>0 missing cells</td>
+            <td>Full data matrix verified; zero NaN / null cells</td>
+            <td><span class="val-badge val-legit">Pass (0 Nulls)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Duplicate Feature Vectors</strong></td>
+            <td>15,355 of 20,000 rows</td>
+            <td>Kept, because they come from different URLs</td>
+            <td><span class="val-badge val-legit">Kept</span></td>
+          </tr>
+          <tr>
+            <td><strong>Conflicting Groups</strong></td>
+            <td>261 identical feature groups</td>
+            <td>Kept; this is why accuracy tops out at about 86%</td>
+            <td><span class="val-badge val-legit">Kept</span></td>
+          </tr>
+          <tr>
+            <td><strong>Features &amp; Split</strong></td>
+            <td>17 URL-only features (domain-only)</td>
+            <td>16,000 train / 4,000 test (10,000 Phish : 10,000 Legit)</td>
+            <td><span class="val-badge val-legit">Verified</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Dataset Traceability & Preservation -->
+      <div
+        style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:16px;">
+        <h4 style="font-size:0.85rem; margin-bottom:8px; color:var(--text-primary);">📁 Dataset Artifacts &amp;
+          Traceability:</h4>
+        <ul style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; list-style:inside disc;">
+          <li><strong>Raw Source (Preserved Unaltered):</strong> <code>PhiUSIIL_Phishing_URL_Dataset.csv</code> (235,795
+            URLs)</li>
+          <li><strong>Cleaned Balanced Training Dataset:</strong> <code>PhiUSIIL_URL_Balanced.csv</code> (20,000 URLs:
+            10,000 phishing / 10,000 legit, 17 features; 16,000 train / 4,000 test)</li>
+          <li><strong>Model Metadata:</strong> <code>model_metadata.json</code></li>
+        </ul>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-secondary" id="btnCloseQualityModalBtn">Close Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="container footer-content">
+      <div>
+        <strong>Detection and Classification of Phishing URLs Using Machine Learning Techniques</strong>
+      </div>
+      <div>
+        Standalone Cybersecurity Intelligence System &copy; 2026
+      </div>
+      <div class="footer-tags">
+        <span class="footer-tag">PhiUSIIL Dataset (CC BY 4.0)</span>
+        <span class="footer-tag">Decision Tree AI (84.6% Accuracy)</span>
+        <span class="footer-tag">Real-Time Link Safety Checks</span>
+        <span class="footer-tag">Mobile &amp; Desktop Friendly</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Engine & Application Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>
