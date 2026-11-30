@@ -1,0 +1,205 @@
+{
+  "project_title": "Detection and Classification of Phishing URLs Using Machine Learning Techniques",
+  "champion_model": "Decision Tree",
+  "selection_goal": "Best for lightweight real-time deployment",
+  "champion_score": 97.4,
+  "selection_method": "Weighted composite score (40% accuracy, 20% low miss rate, 20% inference speed, 10% model size, 10% training speed)",
+  "total_training_samples": 16000,
+  "total_testing_samples": 4000,
+  "metrics": {
+    "training_accuracy": 86.01,
+    "testing_accuracy": 84.6,
+    "precision": 94.02,
+    "recall": 73.9,
+    "f1_score": 82.75,
+    "roc_auc": 0.8754,
+    "train_time_ms": 28.5,
+    "inference_per_sample_us": 0.27,
+    "model_size_kb": 77.18,
+    "confusion_matrix": {
+      "tp_phish": 1478,
+      "fn_missed": 522,
+      "fp_alarm": 94,
+      "tn_legit": 1906
+    },
+    "phishing_miss_rate": 26.1,
+    "false_alarm_rate": 4.7,
+    "phishing_recall": 73.9
+  },
+  "feature_names": [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "TLDLength",
+    "NoOfSubDomain",
+    "HasObfuscation",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL"
+  ],
+  "top_features": [
+    {
+      "feature": "NoOfOtherSpecialCharsInURL",
+      "importance": 67.793
+    },
+    {
+      "feature": "DegitRatioInURL",
+      "importance": 8.295
+    },
+    {
+      "feature": "TLDLength",
+      "importance": 7.244
+    },
+    {
+      "feature": "NoOfSubDomain",
+      "importance": 4.886
+    },
+    {
+      "feature": "DomainLength",
+      "importance": 3.615
+    },
+    {
+      "feature": "URLLength",
+      "importance": 3.141
+    },
+    {
+      "feature": "LetterRatioInURL",
+      "importance": 1.97
+    },
+    {
+      "feature": "SpacialCharRatioInURL",
+      "importance": 1.523
+    },
+    {
+      "feature": "NoOfLettersInURL",
+      "importance": 1.4
+    },
+    {
+      "feature": "NoOfDegitsInURL",
+      "importance": 0.133
+    }
+  ],
+  "all_features": [
+    {
+      "feature": "NoOfOtherSpecialCharsInURL",
+      "importance": 67.793
+    },
+    {
+      "feature": "DegitRatioInURL",
+      "importance": 8.295
+    },
+    {
+      "feature": "TLDLength",
+      "importance": 7.244
+    },
+    {
+      "feature": "NoOfSubDomain",
+      "importance": 4.886
+    },
+    {
+      "feature": "DomainLength",
+      "importance": 3.615
+    },
+    {
+      "feature": "URLLength",
+      "importance": 3.141
+    },
+    {
+      "feature": "LetterRatioInURL",
+      "importance": 1.97
+    },
+    {
+      "feature": "SpacialCharRatioInURL",
+      "importance": 1.523
+    },
+    {
+      "feature": "NoOfLettersInURL",
+      "importance": 1.4
+    },
+    {
+      "feature": "NoOfDegitsInURL",
+      "importance": 0.133
+    },
+    {
+      "feature": "IsDomainIP",
+      "importance": 0.0
+    },
+    {
+      "feature": "HasObfuscation",
+      "importance": 0.0
+    },
+    {
+      "feature": "NoOfObfuscatedChar",
+      "importance": 0.0
+    },
+    {
+      "feature": "ObfuscationRatio",
+      "importance": 0.0
+    },
+    {
+      "feature": "NoOfEqualsInURL",
+      "importance": 0.0
+    },
+    {
+      "feature": "NoOfQMarkInURL",
+      "importance": 0.0
+    },
+    {
+      "feature": "NoOfAmpersandInURL",
+      "importance": 0.0
+    }
+  ],
+  "all_models_compared": [
+    {
+      "model": "Logistic Regression",
+      "test_accuracy": 82.08,
+      "precision": 90.68,
+      "recall": 71.5,
+      "f1_score": 79.96,
+      "roc_auc": 0.8567,
+      "train_time_ms": 56.76,
+      "inference_us_per_url": 0.31,
+      "model_size_kb": 2.36,
+      "composite_score": 39.51
+    },
+    {
+      "model": "Decision Tree",
+      "test_accuracy": 84.6,
+      "precision": 94.02,
+      "recall": 73.9,
+      "f1_score": 82.75,
+      "roc_auc": 0.8754,
+      "train_time_ms": 28.5,
+      "inference_us_per_url": 0.27,
+      "model_size_kb": 77.18,
+      "composite_score": 97.4
+    },
+    {
+      "model": "Random Forest",
+      "test_accuracy": 84.58,
+      "precision": 94.3,
+      "recall": 73.6,
+      "f1_score": 82.67,
+      "roc_auc": 0.8871,
+      "train_time_ms": 727.32,
+      "inference_us_per_url": 9.38,
+      "model_size_kb": 7321.32,
+      "composite_score": 59.8
+    }
+  ],
+  "scoring_weights": {
+    "Accuracy": 0.4,
+    "Low Miss Rate": 0.2,
+    "Inference Speed": 0.2,
+    "Model Size": 0.1,
+    "Training Speed": 0.1
+  }
+}
